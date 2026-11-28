@@ -148,7 +148,6 @@ foreach (($contents["data"] ?? []) as $block) {
 
 <main class="project-detail">
 
-    <a href="index.php" class="back-link">← BACK TO WORK</a>
 
 
 

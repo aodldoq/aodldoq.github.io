@@ -204,17 +204,17 @@
                 <section class="resume-section resume-en">
                     <h2>Scholarships</h2>
                     <p>
-                        2026, Arts and Sports Vision
+                        Jun. 2026, Arts and Sports Vision
                         Scholarship Recipient,
                         Korea Student Aid Foundation
                     </p>
                     <p>
-                        2025, Outstanding Student in
+                        Dec. 2025, Outstanding Student in
                         Visual Communication Design,
                         College of Arts, Chung-Ang University
                     </p>
                     <p>
-                        2022, Outstanding Student in
+                        Dec. 2022, Outstanding Student in
                         Visual Communication Design,
                         College of Arts, Chung-Ang University
                     </p>
