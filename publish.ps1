@@ -30,7 +30,15 @@ try {
         if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
     }
     if ($repository -and $repository.size -gt 0) {
-        throw 'The target repository already contains files. Stopped to protect existing work.'
+        $existingRemote = $null
+        if (Test-Path -LiteralPath '.git') {
+            if (@(git remote) -contains 'origin') {
+                $existingRemote = git remote get-url origin
+            }
+        }
+        if ($existingRemote -ne $repoUrl) {
+            throw 'The target repository already contains files and is not this checkout. Stopped.'
+        }
     }
     if (-not $repository) {
         $body = @{name=$repoName; description='junyoung seo graphic design portfolio'; private=$false; auto_init=$false} | ConvertTo-Json
@@ -60,13 +68,24 @@ try {
     git push --set-upstream origin main
     if ($LASTEXITCODE -ne 0) { throw 'Push failed. Remote history was not overwritten.' }
 
-    $pagesBody = @{build_type='workflow'} | ConvertTo-Json
+    $pagesBody = @{build_type='workflow'; source=@{branch='main'; path='/'}} | ConvertTo-Json
     $pagesUri = "https://api.github.com/repos/aodldoq/$repoName/pages"
+    $pagesExists = $false
     try {
-        Invoke-RestMethod -Method Post -Uri $pagesUri -Headers $headers -ContentType 'application/json' -Body $pagesBody | Out-Null
+        Invoke-RestMethod -Uri $pagesUri -Headers $headers | Out-Null
+        $pagesExists = $true
     } catch {
-        if ([int]$_.Exception.Response.StatusCode -ne 409) { throw }
-        Invoke-RestMethod -Method Put -Uri $pagesUri -Headers $headers -ContentType 'application/json' -Body $pagesBody | Out-Null
+        if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
+    }
+    $pagesMethod = if ($pagesExists) { 'Put' } else { 'Post' }
+    try {
+        Invoke-RestMethod -Method $pagesMethod -Uri $pagesUri -Headers $headers -ContentType 'application/json' -Body $pagesBody | Out-Null
+    } catch {
+        $statusCode = [int]$_.Exception.Response.StatusCode
+        $alreadyExists = $_.ErrorDetails.Message -match 'already.exists|already_exists'
+        if ($pagesMethod -eq 'Post' -and ($statusCode -eq 409 -or ($statusCode -eq 422 -and $alreadyExists))) {
+            Invoke-RestMethod -Method Put -Uri $pagesUri -Headers $headers -ContentType 'application/json' -Body $pagesBody | Out-Null
+        } else { throw }
     }
     $dispatchUri = "https://api.github.com/repos/aodldoq/$repoName/actions/workflows/pages.yml/dispatches"
     for ($attempt = 0; $attempt -lt 6; $attempt++) {
@@ -84,6 +103,9 @@ try {
     Start-Process 'https://github.com/aodldoq/aodldoq.github.io/actions'
 } catch {
     Write-Host ('Stopped: ' + $_.Exception.Message) -ForegroundColor Red
+    if ($_.ErrorDetails.Message) {
+        Write-Host $_.ErrorDetails.Message -ForegroundColor Yellow
+    }
     exit 1
 } finally {
     $headers = $null

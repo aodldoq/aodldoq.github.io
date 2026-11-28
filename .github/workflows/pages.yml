@@ -18,7 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Check PHP
-        run: php -r 'exit(extension_loaded("curl") ? 0 : 1);'
+        run: |
+          php -r 'exit(extension_loaded("curl") ? 0 : 1);'
       - name: Build from Are.na
         run: php scripts/build.php
       - name: Configure Pages
