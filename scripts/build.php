@@ -9,6 +9,7 @@ if (PHP_SAPI !== 'cli') {
 
 require_once __DIR__ . '/../source/arena-client.php';
 require_once __DIR__ . '/validate.php';
+require_once __DIR__ . '/security.php';
 
 function fetchBuildData(string $url): array {
     for ($attempt = 1; $attempt <= 3; $attempt++) {
@@ -69,7 +70,7 @@ function renderPage(string $template, array $query = []): array {
     if (!str_contains($html, '</body>')) {
         $html .= "\n</body>\n</html>\n";
     }
-    return ['html' => $html, 'projects' => $projects ?? []];
+    return ['html' => hardenStaticHtml($html), 'projects' => $projects ?? []];
 }
 
 try {
@@ -121,6 +122,14 @@ try {
     foreach (glob($output . '/project-*.html') as $oldPage) {
         if (!isset($pages[basename($oldPage)])) {
             unlink($oldPage);
+        }
+    }
+    foreach (new DirectoryIterator($output) as $entry) {
+        if ($entry->isDot()) {
+            continue;
+        }
+        if ($entry->isLink() || !$entry->isFile() || !array_key_exists($entry->getFilename(), $pages)) {
+            throw new RuntimeException('Unexpected file in public output: ' . $entry->getFilename());
         }
     }
     fwrite(STDOUT, 'Validated and built ' . count($channels) . " projects in _site/\n");

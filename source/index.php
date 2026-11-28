@@ -189,7 +189,7 @@ usort($projects, function ($a, $b) {
 
                 <p>
                     <?php if ($project["title_en"] !== ""): ?>
-                        <span lang="en"><?php echo htmlspecialchars($project["title_en"], ENT_QUOTES, 'UTF-8'); ?></span><br>
+                        <span lang="en"><?php echo formatProjectEnglishTitle($project["title_en"]); ?></span><br>
                     <?php endif; ?>
                     <?php echo htmlspecialchars($project["title"], ENT_QUOTES, 'UTF-8'); ?>
                 </p>

@@ -157,7 +157,7 @@ foreach (($contents["data"] ?? []) as $block) {
     <div class="project-info-title">
         <h1 class="project-title">
             <?php if ($projectTitleEN !== ""): ?>
-                <span class="project-title-en" lang="en"><?php echo htmlspecialchars($projectTitleEN, ENT_QUOTES, 'UTF-8'); ?></span>
+                <span class="project-title-en" lang="en"><?php echo formatProjectEnglishTitle($projectTitleEN); ?></span>
             <?php endif; ?>
             <span class="project-title-ko" lang="ko"><?php echo htmlspecialchars($title, ENT_QUOTES, 'UTF-8'); ?></span>
         </h1>

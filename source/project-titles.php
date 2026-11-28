@@ -82,3 +82,11 @@ function getProjectTitles($text, $channelTitle) {
 
     return ["ko" => $ko, "en" => $en, "raw_title" => $rawTitle, "raw_title_en" => $rawTitleEN];
 }
+
+// Poster가 한 단어만 다음 줄에 남지 않도록 앞 단어와 연결한다.
+function formatProjectEnglishTitle($title) {
+    $title = preg_replace_callback('/\h+(Poster)$/iu', function ($matches) {
+        return "\u{00A0}" . $matches[1];
+    }, trim($title));
+    return htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}

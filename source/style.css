@@ -556,19 +556,13 @@ main h2 {
 header,
 main,
 footer {
-    max-width: 1200px;
+    max-width: 1400px;
     width: 100%;
     margin-left: auto;
     margin-right: auto;
     padding-left: 40px;
     padding-right: 40px;
     box-sizing: border-box;
-}
-
-.works-page > header,
-.works-page > main,
-.works-page > footer {
-    max-width: 1600px;
 }
 
 main {
@@ -586,14 +580,14 @@ main h2 {
 }
 
 .projects {
-    row-gap: clamp(48px, 4.5vw, 80px);
-    column-gap: clamp(28px, 3.5vw, 72px);
+    row-gap: clamp(44px, 4vw, 72px);
+    column-gap: clamp(24px, 3vw, 56px);
 }
 
 @media (max-width: 900px) {
     .projects {
-        row-gap: 48px;
-        column-gap: 28px;
+        row-gap: 44px;
+        column-gap: 24px;
     }
 }
 
@@ -616,6 +610,15 @@ main h2 {
     .projects {
         row-gap: 36px;
         column-gap: 0;
+    }
+    .thumbnail {
+        aspect-ratio: auto;
+    }
+
+    .thumbnail img {
+        width: 90%;
+        height: auto;
+        transform: none;
     }
 }
 .about-grid {
