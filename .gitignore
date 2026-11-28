@@ -1,0 +1,5 @@
+/_site/
+/source/.cache/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1145 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+nav {
+    font-size: 13px;
+}
+
+h2 {
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.thumbnail {
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.project p {
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 120px;
+    font-size: 12px;
+}
+
+/* 모바일 반응형 */
+
+@media (max-width: 900px) {
+    .projects {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    header {
+        margin-bottom: 60px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.thumbnail {
+    overflow: hidden;
+}
+
+.thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.project-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-card:hover {
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.project-card p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+header h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 40px;
+    color: inherit;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.project-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.project-images figure {
+    margin: 0;
+    width: 100%;
+    max-width: 900px;
+}
+
+.project-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* STEP 16 — GLOBAL GRID SYSTEM */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 공통 페이지 여백 */
+
+header,
+main,
+footer {
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* 상단 내비게이션 */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #111111;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+header nav {
+    font-size: 12px;
+}
+
+/* 메인 콘텐츠 */
+
+main {
+    padding-top: 48px;
+    padding-bottom: 80px;
+}
+
+main h2 {
+    margin: 0 0 32px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* Works: 균일한 프로젝트 그리드 */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 12px;
+}
+
+.project-card {
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.project-card p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Project: 상세 페이지 */
+
+.project-detail {
+    padding-top: 32px;
+}
+
+.project-detail h2 {
+    margin-bottom: 48px;
+}
+
+.project-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.project-images figure {
+    width: 100%;
+    max-width: 900px;
+    margin: 0;
+}
+
+.project-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 하단 정보 */
+
+footer {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    border-top: 1px solid #111111;
+    font-size: 11px;
+}
+
+/* 태블릿 */
+
+@media (max-width: 900px) {
+    .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+    header,
+    main,
+    footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding-top: 32px;
+    }
+
+    main h2 {
+        font-size: 20px;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .project-detail h2 {
+        margin-bottom: 32px;
+    }
+}
+
+/* Remove visible dividers */
+
+header,
+footer {
+    border: none;
+}
+
+/* Typography */
+
+body {
+    font-family: "Pretendard", Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+header h1 {
+    font-weight: 500;
+}
+
+main h2 {
+    font-weight: 500;
+}
+
+/* TYPOGRAPHY SYSTEM */
+
+body {
+    font-family: "Jost", "Pretendard Variable", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* 영문 이름과 제목 */
+
+header h1,
+main h2,
+.project-card p {
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+}
+
+/* 메뉴 */
+
+header nav {
+    font-family: "Jost", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+/* 한글 본문 */
+
+.project-description,
+.about-content {
+    font-family: "Pretendard Variable", sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER LAYOUT */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 0;
+    border: none;
+}
+
+.site-logo {
+    font-family: "Jost", sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    color: #111;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.site-nav a {
+    font-family: "Jost", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #111;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    opacity: 0.45;
+}
+
+/* MOBILE HEADER */
+
+@media (max-width: 600px) {
+    .site-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* STEP 19 — TYPOGRAPHY REFINEMENT */
+
+.site-logo {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.site-nav a {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+main {
+    padding-top: 64px;
+}
+
+main h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.project-card p {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding-top: 40px;
+    }
+}
+
+/* HEADER TYPOGRAPHY UPDATE */
+
+.site-logo {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.site-nav a {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+main h2 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.project-card p {
+    font-size: 13px;
+}
+
+/* TYPOGRAPHY SCALE UPDATE */
+
+.site-nav a {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+.site-nav a {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+main h2 {
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.project-card p {
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 8px;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .site-logo {
+        font-size: 20px;
+    }
+
+    .site-nav a {
+        font-size: 14px;
+        line-height: 1.4;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    main h2 {
+        font-size: 26px;
+    }
+
+    .project-card p {
+        font-size: 14px;
+    }
+}
+
+/* STEP 21 — SPACING */
+/* STEP 21 — SPACING */
+
+header,
+main,
+footer {
+    max-width: 1200px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+.works-page > header,
+.works-page > main,
+.works-page > footer {
+    max-width: 1600px;
+}
+
+main {
+    padding-top: 64px;
+    padding-bottom: 80px;
+}
+/* Works — Top Spacing */
+@media (min-width: 901px) {
+    main:has(> .projects) {
+        padding-top: 0;
+    }
+}
+main h2 {
+    display: none;
+}
+
+.projects {
+    row-gap: clamp(56px, 5vw, 88px);
+    column-gap: clamp(32px, 4vw, 80px);
+}
+
+@media (max-width: 900px) {
+    .projects {
+        row-gap: 56px;
+        column-gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    header,
+    main,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    main {
+        padding-top: 28px;
+    }
+
+    .works-page > main {
+        padding-top: 24px;
+    }
+
+    .projects {
+        row-gap: 40px;
+        column-gap: 0;
+    }
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+}
+/* ABOUT TYPOGRAPHY FIX */
+
+.about-page > h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 64px;
+}
+
+.about-column h2 {
+    display: block;
+    font-family: "Jost", sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 0 0 32px;
+}
+
+.about-column p {
+    font-family: "Pretendard Variable", "Jost", sans-serif;
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+}
+
+/* STEP 23-2 — RESUME LAYOUT */
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+/* Introduction */
+
+.resume-intro h1 {
+    font-family: "Jost", "Pretendard Variable", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 20px;
+}
+
+.resume-intro h1 span {
+    display: inline;
+    margin-left: 12px;
+}
+
+.resume-intro p {
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 24px;
+}
+
+/* Resume sections */
+
+.resume-section {
+    margin-bottom: 40px;
+}
+
+.resume-section h2 {
+    display: block;
+    font-family: "Jost", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.resume-ko h2 {
+    visibility: hidden;
+}
+
+.resume-section p {
+    font-family: "Pretendard Variable", "Jost", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0 0 20px;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+}
+
+/* Contact */
+
+.resume-contact {
+    margin-top: 40px;
+}
+
+.resume-contact h2 {
+    display: block;
+    font-family: "Jost", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.contact-links a {
+    color: #111111;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-links a:hover {
+    opacity: 0.5;
+}
+/* Tablet */
+
+@media (max-width: 1100px) {
+    .resume-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px;
+    }
+
+    .resume-intro {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .resume-intro {
+        grid-column: auto;
+    }
+
+    .resume-intro h1 {
+        font-size: 20px;
+    }
+
+    .resume-intro h1 span {
+        display: inline;
+        margin: 0 0 0 8px;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .resume-intro p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .resume-section p {
+        font-size: 14px;
+    }
+
+    .resume-section h2 {
+        font-size: 16px;
+    }
+
+    .resume-ko h2 {
+        display: none;
+    }
+}
+
+/* STEP 23-3 — ALIGNED RESUME GRID */
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 2.1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.resume-history {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+}
+
+.resume-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+}
+
+.resume-pair .resume-section {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .resume-pair {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+/* INTRODUCTION LINKS */
+
+.intro-links {
+    scroll-margin-top: 110px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 24px;
+
+    font-family: "Jost", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.intro-links a,
+.intro-links span {
+    color: #0000ee;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.intro-links a:hover {
+    opacity: 0.55;
+}
+
+/* STEP 23-7 — RESUME GRID SPACING */
+
+/* STEP 23-7 — RESUME GRID SPACING */
+
+.resume-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 100px;
+}
+
+.resume-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+}
+
+@media (max-width: 1100px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+        column-gap: 48px;
+    }
+
+    .resume-pair {
+        column-gap: 40px;
+    }
+}
+
+/* STEP 23-9 — RESUME WIDTH REFINEMENT */
+
+
+/* STEP 23-9 — RESUME GRID REFINEMENT */
+
+.resume-grid {
+    display: grid;
+    width: 100%;
+    max-width: none;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.55fr);
+
+    column-gap: clamp(60px, 5vw, 120px);
+    align-items: start;
+}
+
+.resume-history {
+    min-width: 0;
+}
+
+.resume-pair {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    column-gap: clamp(36px, 3vw, 64px);
+}
+
+/* Korean typography */
+
+.intro-ko,
+.resume-ko p {
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+    hyphens: none;
+}
+
+/* Prevent awkward line breaks */
+
+.resume-intro,
+.resume-section {
+    min-width: 0;
+}
+
+@media (max-width: 1100px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+        row-gap: 64px;
+    }
+}
+
+@media (max-width: 600px) {
+    .resume-grid {
+        row-gap: 40px;
+    }
+
+    .resume-history {
+        gap: 40px;
+    }
+
+    .resume-pair {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+}
+.project-title {
+    display: block;
+    font-family: "Jost", sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 32px 0 48px;
+    color: #111;
+}
+/* Project description */
+
+.project-description {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 32px auto 64px;
+
+    font-family: "Pretendard Variable", "Jost", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}/* Project information grid */
+
+.project-info-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    margin-bottom: 64px;
+}
+
+.project-info-title {
+    min-width: 0;
+}
+
+.project-info-description {
+    min-width: 0;
+}
+
+.project-info-grid .project-title {
+    margin: 0;
+}
+
+.project-metadata {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.project-metadata p {
+    margin: 0;
+}
+
+.project-info-grid .project-description {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .project-info-grid {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+        margin-bottom: 48px;
+    }
+
+    .project-info-title,
+    .project-info-description {
+        grid-column: 1 / -1;
+    }
+}/* PROJECT — Bilingual Information Grid */
+
+.project-info-grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    column-gap: 40px;
+    align-items: start;
+}
+
+.project-info-title,
+.project-info-description {
+    min-width: 0;
+}
+
+.project-text-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: start;
+}
+
+.project-text-en,
+.project-text-ko {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: normal;
+    word-break: keep-all;
+}
+
+.project-text-ko {
+    line-break: strict;
+}
+
+/* Tablet & Mobile */
+
+@media (max-width: 900px) {
+    .project-info-grid {
+        grid-template-columns: 1fr;
+        row-gap: 32px;
+    }
+
+    .project-text-grid {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+}/* Project — Typography Refinement */
+
+.project-info-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: 32px;
+    margin-bottom: 48px;
+}
+
+.project-text-grid {
+    column-gap: 32px;
+}
+
+.project-text-en,
+.project-text-ko {
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 400;
+}
+
+
+.project-text-ko {
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+}
+
+@media (max-width: 900px) {
+    .project-info-grid,
+    .project-text-grid {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+}/* PROJECT — Typography System */
+
+.project-info-grid .project-title {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+}
+
+.project-title-en,
+.project-title-ko {
+    display: block;
+}
+
+.project-title-en + .project-title-ko {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.project-info-grid .project-text-en,
+.project-info-grid .project-text-ko {
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.project-info-grid .project-text-ko {
+    word-break: keep-all;
+    overflow-wrap: normal;
+    line-break: strict;
+    text-wrap: pretty;
+}
