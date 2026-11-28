@@ -172,13 +172,13 @@ usort($projects, function ($a, $b) {
                             alt="<?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?>"
                             <?php if ($project['cover_srcset'] !== ''): ?>
                                 srcset="<?php echo htmlspecialchars($project['cover_srcset'], ENT_QUOTES, 'UTF-8'); ?>"
-                                sizes="<?php echo $isLandscapePreview ? '(min-width: 1700px) 460px, (min-width: 901px) 34vw, (min-width: 601px) 50vw, 100vw' : '(min-width: 1700px) 340px, (min-width: 901px) 25vw, (min-width: 601px) 50vw, 100vw'; ?>"
+                                sizes="<?php echo $isLandscapePreview ? '(min-width: 1700px) 460px, (min-width: 901px) 34vw, (min-width: 601px) 50vw, 100vw' : '(min-width: 1700px) 460px, (min-width: 901px) 34vw, (min-width: 601px) 50vw, 100vw'; ?>"
                             <?php endif; ?>
                             <?php if ($project['cover_width'] > 0 && $project['cover_height'] > 0): ?>
                                 width="<?php echo $project['cover_width']; ?>"
                                 height="<?php echo $project['cover_height']; ?>"
                             <?php endif; ?>
-                            loading="<?php echo $projectIndex < ($isLandscapePreview ? 3 : 4) ? 'eager' : 'lazy'; ?>"
+                            loading="<?php echo $projectIndex < 3 ? 'eager' : 'lazy'; ?>"
                             decoding="async"
                             fetchpriority="<?php echo $projectIndex === 0 ? 'high' : 'auto'; ?>"
                         >
