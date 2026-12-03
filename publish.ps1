@@ -1,15 +1,15 @@
 # Run in the local Windows user session. Credentials are never saved to this folder.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-$repoName = 'aodldoq.github.io'
-$repoUrl = 'https://github.com/aodldoq/aodldoq.github.io.git'
+$repoName = 'seohjunyoung.github.io'
+$repoUrl = 'https://github.com/seohjunyoung/seohjunyoung.github.io.git'
 
 try {
     Get-Command git -ErrorAction Stop | Out-Null
-    Write-Host 'Sign in to GitHub as aodldoq in your browser.'
-    git credential-manager github login --username aodldoq --browser
+    Write-Host 'Sign in to GitHub as seohjunyoung in your browser.'
+    git credential-manager github login --username seohjunyoung --browser
     if ($LASTEXITCODE -ne 0) { throw 'GitHub sign-in did not complete.' }
-    $credentialLines = "protocol=https`nhost=github.com`nusername=aodldoq`n`n" | git credential fill 2>$null
+    $credentialLines = "protocol=https`nhost=github.com`nusername=seohjunyoung`n`n" | git credential fill 2>$null
     $passwordLine = $credentialLines | Where-Object { $_ -like 'password=*' } | Select-Object -First 1
     if (-not $passwordLine) { throw 'GitHub authentication is required.' }
     $headers = @{
@@ -21,11 +21,11 @@ try {
     $credentialLines = $null
     $passwordLine = $null
     $account = Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $headers
-    if ($account.login -ne 'aodldoq') { throw 'Please sign in with the aodldoq account.' }
+    if ($account.login -ne 'seohjunyoung') { throw 'Please sign in with the seohjunyoung account.' }
 
     $repository = $null
     try {
-        $repository = Invoke-RestMethod -Uri "https://api.github.com/repos/aodldoq/$repoName" -Headers $headers
+        $repository = Invoke-RestMethod -Uri "https://api.github.com/repos/seohjunyoung/$repoName" -Headers $headers
     } catch {
         if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
     }
@@ -49,7 +49,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'git init failed.' }
     }
     git config user.name 'junyoung seo'
-    git config user.email '247651634+aodldoq@users.noreply.github.com'
+    git config user.email '247651634+seohjunyoung@users.noreply.github.com'
     git add -- .github .gitignore README.md source scripts publish.ps1 publish.cmd
     if ($LASTEXITCODE -ne 0) { throw 'git add failed.' }
     git diff --cached --quiet
@@ -69,7 +69,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Push failed. Remote history was not overwritten.' }
 
     $pagesBody = @{build_type='workflow'; source=@{branch='main'; path='/'}} | ConvertTo-Json
-    $pagesUri = "https://api.github.com/repos/aodldoq/$repoName/pages"
+    $pagesUri = "https://api.github.com/repos/seohjunyoung/$repoName/pages"
     $pagesExists = $false
     try {
         Invoke-RestMethod -Uri $pagesUri -Headers $headers | Out-Null
@@ -87,7 +87,7 @@ try {
             Invoke-RestMethod -Method Put -Uri $pagesUri -Headers $headers -ContentType 'application/json' -Body $pagesBody | Out-Null
         } else { throw }
     }
-    $dispatchUri = "https://api.github.com/repos/aodldoq/$repoName/actions/workflows/pages.yml/dispatches"
+    $dispatchUri = "https://api.github.com/repos/seohjunyoung/$repoName/actions/workflows/pages.yml/dispatches"
     for ($attempt = 0; $attempt -lt 6; $attempt++) {
         try {
             Invoke-RestMethod -Method Post -Uri $dispatchUri -Headers $headers -ContentType 'application/json' -Body '{"ref":"main"}' | Out-Null
@@ -98,9 +98,9 @@ try {
         }
     }
     Write-Host 'Uploaded. GitHub is building the portfolio.'
-    Write-Host 'Progress: https://github.com/aodldoq/aodldoq.github.io/actions'
-    Write-Host 'Website after success: https://aodldoq.github.io/'
-    Start-Process 'https://github.com/aodldoq/aodldoq.github.io/actions'
+    Write-Host 'Progress: https://github.com/seohjunyoung/seohjunyoung.github.io/actions'
+    Write-Host 'Website after success: https://seohjunyoung.github.io/'
+    Start-Process 'https://github.com/seohjunyoung/seohjunyoung.github.io/actions'
 } catch {
     Write-Host ('Stopped: ' + $_.Exception.Message) -ForegroundColor Red
     if ($_.ErrorDetails.Message) {

@@ -5,15 +5,15 @@ Are.na를 CMS로 사용하는 그래픽 디자인 포트폴리오입니다.
 
 ## 처음 공개하기
 
-Windows에서는 `publish.cmd`를 더블클릭한 뒤 브라우저에서 `aodldoq` 계정으로 로그인합니다.
+Windows에서는 `publish.cmd`를 더블클릭한 뒤 브라우저에서 `seohjunyoung` 계정으로 로그인합니다.
 새 공개 저장소 생성, 업로드, Pages 설정과 첫 배포 실행까지 처리합니다.
 아래 과정은 수동으로 설정할 때의 방법입니다.
 
-1. GitHub 계정 `aodldoq`에 공개 저장소 `aodldoq.github.io`를 만듭니다.
+1. GitHub 계정 `seohjunyoung`에 공개 저장소 `seohjunyoung.github.io`를 만듭니다.
 2. 이 폴더의 파일을 올립니다. `.github/workflows/pages.yml`도 포함해야 합니다.
 3. 저장소 **Settings → Pages → Source → GitHub Actions**를 선택합니다.
 4. **Actions → Update portfolio → Run workflow**를 누릅니다.
-5. 성공 후 https://aodldoq.github.io/ 에서 확인합니다.
+5. 성공 후 https://seohjunyoung.github.io/ 에서 확인합니다.
 
 ## Are.na 수정 반영하기
 
