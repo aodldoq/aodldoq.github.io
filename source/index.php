@@ -123,7 +123,7 @@ usort($projects, function ($a, $b) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $isLandscapePreview ? 'Works 가로 썸네일 비교 — junyoung seo' : 'MY PORTFOLIO'; ?></title>
+    <title><?php echo $isLandscapePreview ? 'Works 가로 썸네일 비교 — junyoung seo' : 'junyoung seo'; ?></title>
     <link rel="preconnect" href="https://images.are.na">
     <link rel="preconnect" href="https://d2w9rnfcy7mm78.cloudfront.net">
     <link rel="stylesheet" href="style.css?v=<?php echo filemtime(__DIR__ . '/style.css'); ?>">
