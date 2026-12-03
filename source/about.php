@@ -12,15 +12,7 @@
 
 <body>
 
-    <header class="site-header">
-        <a href="index.php" class="site-logo">junyoung seo</a>
-
-        <nav class="site-nav">
-            <a href="index.php">Works</a>
-            <a href="about.php">About</a>
-            <a href="about.php#contact">Contact</a>
-        </nav>
-    </header>
+    <?php require __DIR__ . '/header.php'; ?>
 
    
 

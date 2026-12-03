@@ -100,6 +100,7 @@ foreach (($portfolio["data"] ?? []) as $channel) {
         "id" => $id,
         "title" => $titles["ko"],
         "title_en" => $titles["en"],
+        "category" => getProjectCategory($text),
         "cover" => $cover,
         "cover_srcset" => $coverSrcset,
         "cover_width" => $coverWidth,
@@ -133,19 +134,13 @@ usort($projects, function ($a, $b) {
 </head>
 
 <body class="works-page<?php echo $isLandscapePreview ? ' works-landscape' : ''; ?>">
+<span id="category-all" class="filter-target" aria-hidden="true"></span>
+<span id="category-editorial" class="filter-target" aria-hidden="true"></span>
+<span id="category-poster" class="filter-target" aria-hidden="true"></span>
+<span id="category-stationery" class="filter-target" aria-hidden="true"></span>
 
 
-<header class="site-header">
-    <a href="index.php" class="site-logo">junyoung seo</a>
-
-    <nav class="site-nav">
-        <a href="index.php">Works</a>
-        <a href="about.php">About</a>
-        
-<a href="about.php#contact">Contact</a>
-
-    </nav>
-</header>
+<?php require __DIR__ . '/header.php'; ?>
 
 
 <main>
@@ -158,11 +153,12 @@ usort($projects, function ($a, $b) {
         </div>
     <?php endif; ?>
 
-    <section class="projects">
+<section class="projects" aria-label="Projects">
 
         <?php foreach ($projects as $projectIndex => $project): ?>
 
             <a class="project-card"
+               data-category="<?php echo htmlspecialchars($project['category'], ENT_QUOTES, 'UTF-8'); ?>"
                href="project.php?id=<?php echo urlencode((string)$project['id']); ?>">
 
                 <div class="thumbnail">

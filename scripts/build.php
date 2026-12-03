@@ -12,6 +12,13 @@ require_once __DIR__ . '/validate.php';
 require_once __DIR__ . '/security.php';
 
 function fetchBuildData(string $url): array {
+    // 로컬 검사에서는 미리 수집한 동일 API 응답으로 전체 빌드를 재현할 수 있다.
+    if (isset($GLOBALS['arenaBuildSnapshot'])) {
+        if (!array_key_exists($url, $GLOBALS['arenaBuildSnapshot'])) {
+            throw new RuntimeException('Missing build snapshot: ' . $url);
+        }
+        return $GLOBALS['arenaBuildSnapshot'][$url];
+    }
     for ($attempt = 1; $attempt <= 3; $attempt++) {
         $handle = arenaRequestHandle($url);
         $body = curl_exec($handle);

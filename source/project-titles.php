@@ -56,7 +56,7 @@ function getProjectTitles($text, $channelTitle) {
             // 현재 메모 형식: 한글 제목 / 영문 제목 / 분야 / 상업 여부 / 날짜.
             $secondLine = $headerLines[1] ?? '';
             $thirdLine = $headerLines[2] ?? '';
-            $secondLineIsCategory = preg_match('/^(?:(?:Poster|Editorial|Calendar|Graphic|Identity|Branding|Web|Book|Packaging|Product|Business Card and Tape) Design|Photography|Typography|Illustration)$/i', $secondLine);
+            $secondLineIsCategory = preg_match('/^(?:(?:Poster|Editorial|Stationery|Calendar|Graphic|Identity|Branding|Web|Book|Packaging|Product|Business Card and Tape) Design|Photography|Typography|Illustration)$/i', $secondLine);
             if ($secondLine !== '' && $thirdLine !== ''
                 && preg_match('/[A-Za-z]/', $secondLine)
                 && !preg_match('/^(?:Title KO|Title EN|Category|Type|Date|Year|Role):/i', $secondLine)
@@ -89,4 +89,15 @@ function formatProjectEnglishTitle($title) {
         return "\u{00A0}" . $matches[1];
     }, trim($title));
     return htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+// 설명문에 등장하는 단어는 제외하고 메모 상단의 분류 줄만 읽는다.
+function getProjectCategory($text) {
+    $header = preg_split('/^\h*(?:KO|EN):/mi', normalizeArenaProjectText($text), 2)[0];
+    foreach (explode("\n", $header) as $line) {
+        if (preg_match('/^(?:Category:\h*)?(Editorial|Poster|Stationery)\h+Design$/i', trim($line), $matches)) {
+            return strtolower($matches[1]);
+        }
+    }
+    return '';
 }
