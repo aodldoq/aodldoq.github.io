@@ -116,6 +116,9 @@ usort($projects, function ($a, $b) {
         ?: ($a["original_order"] <=> $b["original_order"]);
 });
 
+// 썸네일의 실제 폭(공통 여백과 이미지 90% 크기)을 기준으로 선택한다.
+$thumbnailSizes = '(min-width: 1460px) 370px, (min-width: 901px) calc(28.2vw - 42px), (min-width: 601px) calc(45vw - 73.8px), calc(90vw - 64.8px)';
+
 ?>
 
 <!DOCTYPE html>
@@ -132,7 +135,17 @@ usort($projects, function ($a, $b) {
     <title><?php echo $isLandscapePreview ? 'Works 가로 썸네일 비교 — junyoung seo' : 'junyoung seo'; ?></title>
     <link rel="preconnect" href="https://images.are.na">
     <link rel="preconnect" href="https://d2w9rnfcy7mm78.cloudfront.net">
-    <link rel="stylesheet" href="style.css?v=<?php echo filemtime(__DIR__ . '/style.css'); ?>">
+    <?php if (!empty($projects[0]['cover'])): ?>
+        <link rel="preload" as="image"
+              href="<?php echo htmlspecialchars($projects[0]['cover'], ENT_QUOTES, 'UTF-8'); ?>"
+              <?php if ($projects[0]['cover_srcset'] !== ''): ?>
+                  imagesrcset="<?php echo htmlspecialchars($projects[0]['cover_srcset'], ENT_QUOTES, 'UTF-8'); ?>"
+                  imagesizes="<?php echo $thumbnailSizes; ?>"
+              <?php endif; ?>
+              fetchpriority="high">
+    <?php endif; ?>
+    <?php require __DIR__ . '/font-links.php'; ?>
+<link rel="stylesheet" href="style.css?v=<?php echo filemtime(__DIR__ . '/style.css'); ?>">
     <?php if ($isLandscapePreview): ?>
         <meta name="robots" content="noindex, nofollow">
         <link rel="stylesheet" href="works-landscape.css?v=<?php echo filemtime(__DIR__ . '/works-landscape.css'); ?>">
@@ -174,13 +187,13 @@ usort($projects, function ($a, $b) {
                             alt="<?php echo htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8'); ?>"
                             <?php if ($project['cover_srcset'] !== ''): ?>
                                 srcset="<?php echo htmlspecialchars($project['cover_srcset'], ENT_QUOTES, 'UTF-8'); ?>"
-                                sizes="<?php echo $isLandscapePreview ? '(min-width: 1700px) 460px, (min-width: 901px) 34vw, (min-width: 601px) 50vw, 100vw' : '(min-width: 1700px) 460px, (min-width: 901px) 34vw, (min-width: 601px) 50vw, 100vw'; ?>"
+                                sizes="<?php echo $thumbnailSizes; ?>"
                             <?php endif; ?>
                             <?php if ($project['cover_width'] > 0 && $project['cover_height'] > 0): ?>
                                 width="<?php echo $project['cover_width']; ?>"
                                 height="<?php echo $project['cover_height']; ?>"
                             <?php endif; ?>
-                            loading="<?php echo $projectIndex < 3 ? 'eager' : 'lazy'; ?>"
+                            loading="<?php echo $projectIndex === 0 ? 'eager' : 'lazy'; ?>"
                             decoding="async"
                             fetchpriority="<?php echo $projectIndex === 0 ? 'high' : 'auto'; ?>"
                         >
